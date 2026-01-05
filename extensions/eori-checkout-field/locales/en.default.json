@@ -1,0 +1,13 @@
+{
+  "welcome": "Welcome to the {{target}} extension!",
+  "iWouldLikeAFreeGiftWithMyOrder": "I would like to receive a free gift with my order",
+  "addAFreeGiftToMyOrder": "Add a free gift to my order",
+  "attributeChangesAreNotSupported": "Attribute changes are not supported in this checkout",
+
+  "eoriFieldTitle": "EORI number (required for EU shipments)",
+  "eoriLabel": "EORI number",
+  "eoriPlaceholder": "e.g. DE1234567890123",
+  "eoriHelp": "Enter your Economic Operator Registration and Identification (EORI) number.",
+  "eoriRequired": "Enter your EORI number to continue.",
+  "eoriInvalid": "Enter a valid EORI number (starts with a country code)."
+}
