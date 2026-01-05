@@ -9,13 +9,13 @@ export default async () => {
 
 function Extension() {
   // Ensure attributes can be updated in this checkout context
-//   if (!shopify.instructions.value.attributes.canUpdateAttributes) {
+  if (!shopify.instructions.value.attributes.canUpdateAttributes) {
     return (
       <s-banner heading="EORI" tone="warning">
         {shopify.i18n.translate('attributeChangesAreNotSupported')}
       </s-banner>
     );
-//   }
+  }
 
   // EU country codes (ISO 3166-1 alpha-2)
   const EU_COUNTRIES = new Set([
@@ -28,6 +28,8 @@ function Extension() {
 
   // Derive whether the current shipping address is in the EU
   const isEU = computed(() => {
+    // Access to shippingAddress requires "Protected Customer Data" approval in the Partner Dashboard.
+    // Ensure the app has the necessary permissions and the user has entered an address.
     const country = shopify?.shippingAddress?.value?.countryCode;
     // return true;
     return country ? EU_COUNTRIES.has(country) : false;
@@ -69,7 +71,7 @@ function Extension() {
           <s-text>{shopify.i18n.translate('eoriFieldTitle')}</s-text>
           <s-text-field
             id="eori-input"
-            label={shopify.i18n.translate('eoriLabel')}
+            label={shopify.i18n.translate('eoriPlaceholder')}
             value={eori.value}
             onInput={(e) => {
               error.value = '';
@@ -79,7 +81,7 @@ function Extension() {
             error={error.value || undefined}
           />
         </s-stack>
-      ) : 'no field'}
+      ) : null}
     </s-stack>
   );
 }

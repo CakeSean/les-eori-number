@@ -4,7 +4,7 @@
   "addAFreeGiftToMyOrder": "Add a free gift to my order",
   "attributeChangesAreNotSupported": "Attribute changes are not supported in this checkout",
 
-  "eoriFieldTitle": "EORI number (required for EU shipments)",
+  "eoriFieldTitle": "EORI number (for EU shipments)",
   "eoriLabel": "EORI number",
   "eoriPlaceholder": "e.g. DE1234567890123",
   "eoriHelp": "Enter your Economic Operator Registration and Identification (EORI) number.",
